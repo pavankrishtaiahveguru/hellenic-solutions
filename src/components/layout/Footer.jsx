@@ -10,6 +10,10 @@ import {
 } from "react-icons/fa";
 import DevelopedByStaffArc from "../common/DevelopedByStaffArc";
 import { handleSectionLinkClick } from "@/utils/scrollToSection";
+import {
+  WHATSAPP_DISPLAY_NUMBER,
+  WHATSAPP_NUMBER,
+} from "@/utils/whatsapp";
 
 const companyLinks = [
   { name: "About Us", href: "#about" },
@@ -34,23 +38,7 @@ const resourceLinks = [
   { name: "Support", href: "#contact" },
 ];
 
-const socialLinks = [
-  {
-    name: "LinkedIn",
-    href: "#",
-    icon: FaLinkedinIn,
-  },
-  {
-    name: "Instagram",
-    href: "#",
-    icon: FaInstagram,
-  },
-  {
-    name: "Facebook",
-    href: "#",
-    icon: FaFacebookF,
-  },
-];
+
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -94,23 +82,7 @@ export default function Footer() {
               solutions, and scalable digital experiences built for the future.
             </p>
 
-            {/* Social Links */}
-            <div className="mt-7 flex items-center gap-3">
-              {socialLinks.map((social) => {
-                const Icon = social.icon;
-
-                return (
-                  <Link
-                    key={social.name}
-                    href={social.href}
-                    aria-label={social.name}
-                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#1B344D] bg-[#0D1C2E] text-[#8E939C] transition-all duration-300 hover:-translate-y-1 hover:border-[#37BBEF]/60 hover:bg-[#10253A] hover:text-[#37BBEF]"
-                  >
-                    <Icon size={15} />
-                  </Link>
-                );
-              })}
-            </div>
+            
           </motion.div>
 
           {/* Company */}
@@ -203,7 +175,7 @@ export default function Footer() {
               </a>
 
               <a
-                href="tel:+919573483530"
+                href={`tel:+${WHATSAPP_NUMBER}`}
                 className="group flex items-start gap-3"
               >
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#1B344D] bg-[#0D1C2E] text-[#37BBEF] transition-colors duration-300 group-hover:border-[#37BBEF]/50">
@@ -211,7 +183,7 @@ export default function Footer() {
                 </span>
 
                 <span className="pt-1 text-xs text-[#8E939C] transition-colors duration-300 group-hover:text-[#C7CAD1]">
-                  +91 95734 83530
+                  {WHATSAPP_DISPLAY_NUMBER}
                 </span>
               </a>
 

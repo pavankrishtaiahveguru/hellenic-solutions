@@ -3,6 +3,10 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { useState } from "react";
+import {
+  WHATSAPP_DISPLAY_NUMBER,
+  WHATSAPP_NUMBER,
+} from "@/utils/whatsapp";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -24,7 +28,7 @@ export default function Contact() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    const whatsappNumber = "919573483530";
+    const whatsappNumber = WHATSAPP_NUMBER;
 
     const whatsappMessage = `Hello Hellenic Solutions,
 
@@ -39,9 +43,7 @@ ${formData.message}
 
 Thank you.`;
 
-    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-      whatsappMessage,
-    )}`;
+    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
 
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   };
@@ -109,7 +111,7 @@ Thank you.`;
               </a>
 
               <a
-                href="tel:+919573483530"
+                href={`tel:+${WHATSAPP_NUMBER}`}
                 className="group flex items-start gap-3"
               >
                 <Phone size={17} className="mt-0.5 shrink-0 text-[#37BBEF]" />
@@ -120,7 +122,7 @@ Thank you.`;
                   </p>
 
                   <p className="mt-1 text-xs text-[#B7C7D5] transition-colors group-hover:text-white">
-                    +91 95734 83530
+                    {WHATSAPP_DISPLAY_NUMBER}
                   </p>
                 </div>
               </a>
@@ -305,7 +307,7 @@ Thank you.`;
             </p>
 
             <a
-              href="https://wa.me/919573483530"
+              href={`https://wa.me/${WHATSAPP_NUMBER}`}
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-2 text-sm font-semibold text-[#37BBEF] transition-colors hover:text-[#55C9F4]"
